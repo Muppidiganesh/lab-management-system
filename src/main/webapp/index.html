@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Booking System</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+        }
+        .card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 460px;
+        }
+        h1 { margin: 0 0 0.4rem; font-size: 1.5rem; }
+        p { margin: 0 0 1.4rem; color: #475569; font-size: 0.95rem; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; color: #334155; }
+        input, select {
+            width: 100%;
+            padding: 0.7rem;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+        .row { display: flex; gap: 0.75rem; }
+        .row > div { flex: 1; }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #1d4ed8; }
+        .link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Lab Booking System</h1>
+        <p>Reserve a computer or DevOps lab slot with instant conflict detection.</p>
+        <form action="bookings" method="post">
+            <label for="labName">Select Lab</label>
+            <select id="labName" name="labName" required>
+                <option value="CSE Lab 1 - Cloud & DevOps">CSE Lab 1 - Cloud &amp; DevOps</option>
+                <option value="CSE Lab 2 - AI & Machine Learning">CSE Lab 2 - AI &amp; Machine Learning</option>
+                <option value="CSE Lab 3 - Full Stack Java">CSE Lab 3 - Full Stack Java</option>
+                <option value="Research & Project Lab">Research &amp; Project Lab</option>
+            </select>
+
+            <label for="bookedBy">Faculty / Student Name</label>
+            <input type="text" id="bookedBy" name="bookedBy" placeholder="e.g., Praveen" required>
+
+            <div class="row">
+                <div>
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div>
+                    <label for="timeSlot">Time Slot</label>
+                    <select id="timeSlot" name="timeSlot" required>
+                        <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                        <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+                        <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+                        <option value="04:00 PM - 05:30 PM">04:00 PM - 05:30 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="purpose">Purpose / Subject</label>
+            <input type="text" id="purpose" name="purpose" placeholder="e.g., CI/CD Jenkins Lab Practice" required>
+
+            <button type="submit">Book Lab Slot</button>
+        </form>
+        <a class="link" href="bookings">View Active Lab Bookings &rarr;</a>
+    </div>
+</body>
+</html>
